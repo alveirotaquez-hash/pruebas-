@@ -23,6 +23,9 @@ from scrapling.fetchers import FetcherSession
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 TEL_RE = re.compile(r"\(?\b\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b")
+# Buzones que nadie de ventas/atención lee: se descartan.
+EMAIL_ROL_MALO = re.compile(r"^(compliance|privacy|hipaa|careers?|jobs|hr|recruit\w*|legal|billing|accounts?|"
+                            r"webmaster|abuse|accessibility|ada|noreply|no-reply|donotreply|press|media|records)@")
 EMAIL_BASURA = ("example.", "sentry", "wixpress", "domain.com", "yourname", "email.com",
                 ".png", ".jpg", ".gif", ".webp", "godaddy", "squarespace")
 
@@ -81,7 +84,7 @@ def analizar(session, url):
             except Exception:
                 pass
     correos = [htmllib.unescape(unquote(e)).lower().strip() for e in correos]
-    correos = list(dict.fromkeys(e for e in correos if EMAIL_RE.fullmatch(e)))
+    correos = list(dict.fromkeys(e for e in correos if EMAIL_RE.fullmatch(e) and not EMAIL_ROL_MALO.match(e)))
     r["email"] = correos[0] if correos else ""
 
     tel = TEL_RE.search(texto)

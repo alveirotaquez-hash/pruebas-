@@ -19,10 +19,18 @@ from pathlib import Path
 UA = "synco-job-search/1.0"
 ABIERTO = re.compile(r"worldwide|anywhere|global|latam|latin|americas|colombia|south america", re.I)
 # El título tiene que parecerse a un puesto de asistente / operaciones / automatización.
-TITULO_OK = re.compile(r"assistant|asistente|admin|operations|coordinator|automation|zapier|no-code|"
-                       r"virtual|support|customer success|bookkeep|data entry|scheduler|appointment setter|ai ", re.I)
-TITULO_NO = re.compile(r"senior|engineer|developer|director|manager|lead|head of|principal|scientist", re.I)
-PALABRAS = "virtual assistant,executive assistant,administrative assistant,operations assistant,automation,zapier,make.com,n8n,ai assistant,customer support"
+TITULO_OK = re.compile(
+    r"assistant|asistente|admin|operations|coordinator|automation|zapier|no-code|virtual|support|"
+    r"customer|client|success|service|bookkeep|data entry|scheduler|appointment|setter|ai |"
+    r"spanish|bilingual|biling|translat|interpret|transcri|content|social media|community|copywrit|writer|"
+    r"moderat|recruit|sourc|lead gen|sdr|sales develop|sales rep|inside sales|chat|call center|"
+    r"research|annotat|data|marketing assistant|e-?commerce|shopify|amazon|executive", re.I)
+TITULO_NO = re.compile(r"senior|sr\.|engineer|developer|director|head of|principal|scientist|architect|\bvp\b|phd|"
+                       r"burmese|german|french|portuguese|japanese|korean|chinese|mandarin|arabic|russian|italian|dutch|polish|turkish|hindi|vietnamese|tagalog", re.I)
+PALABRAS = ("virtual assistant,executive assistant,administrative assistant,customer support,customer service,"
+            "spanish,bilingual,appointment setter,sales development,lead generation,data entry,social media,"
+            "community manager,content writer,translator,transcription,recruiting coordinator,automation,"
+            "zapier,n8n,make.com,ai trainer,data annotation,ecommerce assistant,shopify,bookkeeping,chat support")
 
 
 def fecha_unix(v):
