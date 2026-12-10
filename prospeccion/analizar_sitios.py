@@ -39,6 +39,21 @@ ESPANOL = ["se habla español", "hablamos español", "en español", "spanish spo
            "we speak spanish", "habla español", "bilingual", "bilingüe"]
 
 
+GRATIS = ("gmail.", "yahoo.", "outlook.", "hotmail.", "aol.", "icloud.", "live.", "msn.",
+          "sbcglobal.", "att.net", "comcast.", "verizon.", "bellsouth.", "protonmail.")
+
+
+def email_valido(e, dominio):
+    """Solo correos del dominio del negocio o de un proveedor gratuito (los demás suelen ser de plantillas/proveedores)."""
+    raiz = dominio.split(".")[-2] if dominio.count(".") >= 1 else dominio
+    dom_e = e.split("@")[-1]
+    raiz_e = dom_e.split(".")[-2] if dom_e.count(".") >= 1 else dom_e
+    # Mismo dominio, o uno contiene al otro (rubymed.org <-> clinicahispanarubymed.com),
+    # o comparten las primeras 6 letras (newsmilesbellaire <-> newsmilestexas).
+    parecido = raiz in raiz_e or raiz_e in raiz or (len(raiz) >= 6 and raiz[:6] == raiz_e[:6])
+    return parecido or any(g in dom_e for g in GRATIS)
+
+
 def limpiar_emails(texto, dominio):
     out = []
     for e in EMAIL_RE.findall(htmllib.unescape(unquote(texto))):
@@ -84,7 +99,8 @@ def analizar(session, url):
             except Exception:
                 pass
     correos = [htmllib.unescape(unquote(e)).lower().strip() for e in correos]
-    correos = list(dict.fromkeys(e for e in correos if EMAIL_RE.fullmatch(e) and not EMAIL_ROL_MALO.match(e)))
+    correos = list(dict.fromkeys(e for e in correos if EMAIL_RE.fullmatch(e) and not EMAIL_ROL_MALO.match(e)
+                                  and email_valido(e, dominio)))
     r["email"] = correos[0] if correos else ""
 
     tel = TEL_RE.search(texto)
@@ -123,6 +139,11 @@ def puntuar(r):
 def main():
     entrada = Path(sys.argv[1])
     filas = list(csv.DictReader(open(entrada, encoding="utf-8")))
+    # --solo-sin-email: vuelve a visitar solo las webs que cargaron pero no dieron correo.
+    if "--solo-sin-email" in sys.argv:
+        todas = filas
+        filas = [f for f in todas if not f.get("email") and f.get("estado", "").isdigit() and int(f["estado"]) < 400]
+        resto = [f for f in todas if f not in filas]
     print(f"Analizando {len(filas)} sitios...")
     with FetcherSession(impersonate="chrome") as s:
         for i, f in enumerate(filas, 1):
@@ -133,8 +154,10 @@ def main():
                 f["email"] = f["email_osm"]
             print(f"[{i}/{len(filas)}] {f['nombre'][:40]:40} {r['estado']:>6} pts={f['puntaje']} {f['email']}")
             time.sleep(1.5)
+    if "--solo-sin-email" in sys.argv:
+        filas = resto + filas
     filas.sort(key=lambda f: -int(f["puntaje"]))
-    salida = entrada.with_name(entrada.stem + "_analizado.csv")
+    salida = entrada if "--solo-sin-email" in sys.argv else entrada.with_name(entrada.stem + "_analizado.csv")
     with open(salida, "w", newline="", encoding="utf-8") as fo:
         w = csv.DictWriter(fo, fieldnames=list(filas[0]))
         w.writeheader()

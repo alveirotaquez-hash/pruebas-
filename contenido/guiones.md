@@ -65,17 +65,17 @@ Cómo grabarlos: frases cortas, un corte por línea y la pantalla del celular mo
 
 ## 3. Revisé las webs de 325 negocios de Houston (≈ 35 s)
 
-Los datos son reales: salen de `prospeccion/datos/negocios_houston_tx_todos_analizado.csv`, la lista que analizamos el 2026-12-10. Los números de este guion se completan con ese resultado (ver el README).
+Los datos son reales: salen del análisis del 2026-12-10 (`prospeccion/datos/negocios_houston_tx_todos_analizado.csv`). De 325 webs, 153 abrieron. En 142 de esas 153 no se detectó ningún chat ni respuesta automática, y 107 no tienen reservas en línea. La detección busca los proveedores de chat y de reservas más comunes, así que el guion dice "no encontré" y no "no existe".
 
 > Revisé la página web de 325 negocios de Houston. Dentistas, abogados, talleres, aseguradoras.
 >
 > Buscaba una sola cosa: si les escribe a las 9 de la noche, ¿alguien le contesta?
 >
-> {{N_SIN_CHAT}} de los {{N_CARGARON}} que abrieron: nadie.
+> De las 153 que abrieron, en 142 no encontré nada.
 >
-> Ni un chat. Ni una respuesta automática. Solo "llame en horario de oficina".
+> Ni un chat. Ni una respuesta automática. Un formulario, y a esperar.
 >
-> Y {{N_SIN_RESERVAS}} ni siquiera dejan agendar en línea.
+> Y 107 ni siquiera dejan agendar una cita en línea.
 >
 > Esos negocios pagan publicidad para que la gente entre a la web… y la gente entra de noche, que es cuando tiene tiempo.
 >
