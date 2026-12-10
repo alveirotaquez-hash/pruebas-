@@ -22,7 +22,7 @@ Debajo de cada correo va su traducción para que sepas exactamente qué estás e
 >
 > I was on your website and {{gancho}}.
 >
-> For most practices that's 3–5 lost bookings a week, just from people who asked once and never heard back.
+> Every message that waits until the next morning is a customer who may book with whoever answered first.
 >
 > I set up simple AI assistants that answer every inquiry in under a minute and book the appointment, 24/7, in English or Spanish.
 >
@@ -36,7 +36,7 @@ Debajo de cada correo va su traducción para que sepas exactamente qué estás e
 
 <details><summary>Traducción</summary>
 
-Hola, equipo de {{nombre}}: estuve en su página web y {{gancho}}. A la mayoría de los consultorios eso les cuesta entre 3 y 5 citas perdidas por semana, solo de gente que preguntó una vez y nunca recibió respuesta. Yo monto asistentes de IA sencillos que contestan cada consulta en menos de un minuto y agendan la cita, 24/7, en inglés o en español. ¿Les sirve una llamada gratis de 30 minutos? Les muestro, con sus propios números, cuántos clientes están perdiendo. Si no vale la pena arreglarlo, se lo digo. ¿No les interesa? Respondan "no" y no vuelvo a escribir.
+Hola, equipo de {{nombre}}: estuve en su página web y {{gancho}}. Cada mensaje que espera hasta el otro día es un cliente que puede agendar con el primero que le conteste. Yo monto asistentes de IA sencillos que contestan cada consulta en menos de un minuto y agendan la cita, 24/7, en inglés o en español. ¿Les sirve una llamada gratis de 30 minutos? Les muestro, con sus propios números, cuántos clientes están perdiendo. Si no vale la pena arreglarlo, se lo digo. ¿No les interesa? Respondan "no" y no vuelvo a escribir.
 </details>
 
 ## Correo 2 (día 4, respuesta en el mismo hilo)

@@ -35,8 +35,10 @@ RESERVAS = ["calendly", "acuityscheduling", "zocdoc", "booksy", "vagaro", "squar
             "online booking", "opentable", "mindbody", "fresha", "clio grow"]
 CHAT = ["intercom", "tidio", "drift.com", "livechatinc", "tawk.to", "crisp.chat", "zendesk",
         "hubspot", "podium", "birdeye", "olark", "freshchat", "manychat", "chatbot", "smith.ai"]
-ESPANOL = ["se habla español", "hablamos español", "en español", "spanish spoken",
-           "we speak spanish", "habla español", "bilingual", "bilingüe"]
+# Fuertes: el negocio dice que atiende en español. Débiles: solo una pista (traducción automática, "bilingual").
+ESPANOL = ["se habla español", "hablamos español", "habla español", "atendemos en español",
+           "spanish spoken", "we speak spanish", "hablamos espanol", "se habla espanol"]
+ESPANOL_DEBIL = ["bilingual", "bilingüe", "en español", 'lang="es', "hreflang=\"es"]
 
 
 GRATIS = ("gmail.", "yahoo.", "outlook.", "hotmail.", "aol.", "icloud.", "live.", "msn.",
@@ -105,7 +107,8 @@ def analizar(session, url):
 
     tel = TEL_RE.search(texto)
     r["telefono_web"] = tel.group(0) if tel else ""
-    r["habla_espanol"] = "sí" if any(k in html for k in ESPANOL) or 'lang="es' in html else "no"
+    r["habla_espanol"] = ("sí" if any(k in html for k in ESPANOL)
+                          else "posible" if any(k in html for k in ESPANOL_DEBIL) else "no")
     r["tiene_reservas_online"] = "sí" if any(k in html for k in RESERVAS) else "no"
     r["tiene_chat"] = "sí" if any(k in html for k in CHAT) else "no"
     r["tiene_formulario"] = "sí" if "<form" in html else "no"
