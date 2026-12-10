@@ -77,7 +77,7 @@ Los datos son reales: salen del análisis del 2026-12-10 (`prospeccion/datos/neg
 >
 > Y 107 ni siquiera dejan agendar una cita en línea.
 >
-> Esos negocios pagan publicidad para que la gente entre a la web… y la gente entra de noche, que es cuando tiene tiempo.
+> Tienen web para que los encuentren. Pero mucha gente busca de noche, cuando sale del trabajo… y ahí no hay nadie.
 >
 > Si su web es una de esas, se lo arreglo en una semana. Y si en 30 días no le llegan más citas, le devuelvo el mes.
 
